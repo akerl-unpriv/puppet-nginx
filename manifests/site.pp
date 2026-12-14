@@ -12,7 +12,6 @@
 # @param custom_file sets a total override for the contents of the nginx config
 # @param site sets the name of the site
 # @param users sets basic auth users and hashed passwords
-# @param tls_mode sets either pqc, nonpqc, or tls12 for backwards compat
 define nginx::site (
   String $proxy_target,
   String $aws_access_key_id,
@@ -26,7 +25,6 @@ define nginx::site (
   Optional[String] $custom_file = undef,
   String $site = $title,
   Hash[String, String] $users = {},
-  Enum['pqc', 'nonpqc', 'tls12'] $tls_mode = 'pqc',
 ) {
   include nginx
 
