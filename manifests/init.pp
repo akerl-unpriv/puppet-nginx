@@ -2,9 +2,11 @@
 #
 # @param ports sets which ports to allow through the firewall for nginx
 # @param sites defines sites to create via hiera
+# @param tls_mode sets either pqc, nonpqc, or tls12 for backwards compat
 class nginx (
   Array[Integer] $ports = [443],
   Hash[String, Hash[String, Any]] $sites = {},
+  Enum['pqc', 'nonpqc', 'tls12'] $tls_mode = 'pqc',
 ) {
   package { 'nginx': }
 
@@ -20,9 +22,9 @@ class nginx (
   }
 
   file { '/etc/nginx/nginx.conf':
-    ensure => file,
-    source => 'puppet:///modules/nginx/nginx.conf',
-    notify => Service['nginx'],
+    ensure  => file,
+    content => template('nginx/nginx.conf.erb'),
+    notify  => Service['nginx'],
   }
 
   $sites.each |String $site, Hash $config| {
